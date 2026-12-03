@@ -1,0 +1,39 @@
+https://www.db-fiddle.com/
+
+=========================================================================
+
+Short Syntax	Full Syntax
+INNER JOIN	INNER JOIN
+LEFT JOIN	LEFT OUTER JOIN
+RIGHT JOIN	RIGHT OUTER JOIN
+FULL JOIN	FULL OUTER JOIN
+
+Remember: OUTER is optional for LEFT, RIGHT, and FULL OUTER JOIN.
+
+=========================================================================
+Q1: RIGHT JOIN (Medium)
+
+Write a SQL query to display:
+
+Department number (DEPTNO)
+Department name (DNAME)
+Number of employees in each department (EMP_COUNT)
+
+Conditions:
+
+Display all departments, including those with zero employees.
+Must use RIGHT JOIN.
+Use GROUP BY.
+Sort by employee count in descending order.
+Departments with no employees must show 0, not 1.
+
+Ans: 
+Select D.DEPTNO,D.DNAME,Count(E.EMPNO) as EMP_COUNT
+From EMP E RIGHT JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO
+GROUP BY D.DEPTNO,D.DNAME
+ORDER BY EMP_COUNT DESC
+
+Problem: COUNT(*) counts the row even when a department has no employees.
+
+=========================================================================
