@@ -77,3 +77,17 @@ Your turn: Write the MySQL query.
 SELECT E.ENAME AS EMPLOYEE,M.ENAME AS MANAGER,E.SAL
 From EMP E INNER JOIN EMP M
 ON E.MGR=M.EMPNO
+
+Corelated Subquery
+
+A subquery is correlated only when it references a column belonging to an outer query.
+
+Find employees whose salary is greater than the average salary of their own department.
+
+SELECT E.ENAME, E.SAL
+FROM EMP E
+WHERE E.SAL > (
+    SELECT AVG(E2.SAL)
+    FROM EMP E2
+    WHERE E2.DEPTNO = E.DEPTNO
+);
