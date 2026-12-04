@@ -1,0 +1,86 @@
+Q1. Find employees whose salary is greater than their manager's salary.
+
+Table: EMP
+
+Relevant columns:
+
+EMPNO: Employee ID
+ENAME: Employee name
+SAL: Employee salary
+MGR: Manager's employee ID
+
+Expected output: ENAME, SAL
+
+
+Select E.ENAME,E.SAL
+from EMP E
+Where E.SAL > (Select M.SAL
+  From EMP M
+  Where M.EMPNO=E.MGR)
+
+  =======================================================
+Q2. Find employees whose salary is less than the average salary of their own department.
+
+Use:
+
+EMP
+ENAME
+SAL
+DEPTNO
+
+SELECT E.ENAME, E.SAL
+FROM EMP E
+WHERE E.SAL < (
+    SELECT AVG(E2.SAL)
+    FROM EMP E2
+    WHERE E.DEPTNO = E2.DEPTNO
+);
+
+=======================================================
+
+Q3. Find employees who earn the highest salary in their respective department.
+
+Table: EMP
+
+Expected output:
+
+ENAME
+SAL
+DEPTNO
+
+Select E.DEPTNO,E.ENAME,E.SAL
+from EMP E
+Where E.SAL = (Select MAX(E2.SAL)
+  From EMP E2
+  Where E.DEPTNO=E2.DEPTNO)
+
+  =======================================================
+
+  Q4. Find employees who joined their company earlier than their department's average joining date.
+
+Table: EMP
+
+Relevant columns:
+
+ENAME
+HIREDATE
+DEPTNO
+
+Select E.ENAME,E.HIREDATE,E.DEPTNO
+from EMP E
+Where TO_DAYS(E.HIREDATE) < (Select AVG(TO_DAYS(E2.HIREDATE))
+  From EMP E2
+  Where E.DEPTNO=E2.DEPTNO)
+
+=======================================================
+
+Q5. Find employees whose salary is greater than the minimum salary in their own department.
+
+Table: EMP
+
+Expected output:
+
+ENAME
+SAL
+DEPTNO
+
