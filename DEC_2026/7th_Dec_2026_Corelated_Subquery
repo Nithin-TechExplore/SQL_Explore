@@ -1,0 +1,65 @@
+Q6. Find employees who earn more than their manager's manager.
+
+Table: EMP
+
+Relevant columns:
+
+EMPNO: Employee ID
+ENAME: Employee name
+SAL: Employee salary
+MGR: Manager's employee ID
+
+Expected output:
+
+ENAME
+SAL
+
+Ans Select E.ENAME,E.SAL
+From EMP E
+Where E.SAL > (Select N.SAL
+From EMP N
+Where N.EMPNO=(Select M.MGR
+               from EMP M
+               Where M.EMPNO=E.MGR))
+
+======================================================================
+
+Q7. Find employees who earn more than the average salary of employees reporting to the same manager.
+
+Table: EMP
+
+Expected output:
+
+ENAME
+SAL
+MGR
+
+Condition: Compare each employee's salary with the average salary of all employees reporting to that same manager.
+
+Use a correlated subquery in MySQL.
+
+Ans Select E.ENAME,E.SAL,E.MGR
+From EMP E
+Where E.SAL > (Select AVG(N.SAL)
+From EMP N
+Where N.MGR=E.MGR)
+
+======================================================================
+Q8. Q8. Find employees who earn more than at least one other employee in their department.
+
+Table: EMP
+
+Expected output:
+
+ENAME
+SAL
+DEPTNO
+
+Ans SELECT E.ENAME,E.SAL,E.DEPTNO
+FROM EMP E
+WHERE EXISTS (
+  SELECT 1
+  FROM EMP N
+Where E.DEPTNO=N.DEPTNO
+  AND E.SAL<>N.SAL
+AND E.EMPNO<>N.EMPNO)
