@@ -1,0 +1,72 @@
+Q1 Find the Second Highest Salary in each department
+
+Select E.EMPNO,E.SAL,E.DEPTNO
+From EMP E
+Where E.SAL=(Select MAX(SAL)
+From EMP N
+Where E.DEPTNO=N.DEPTNO
+            AND N.SAL <(Select MAX(SAL)
+                       From EMP M
+                       Where E.DEPTNO=M.DEPTNO) )
+
+============================================================================
+
+Q10. Find employees who earn more than the average salary of employees having the same job.
+
+Table: EMP
+
+Expected output:
+
+ENAME
+JOB
+SAL
+
+Rules:
+
+Use a correlated subquery.
+MySQL syntax.
+No JOINs.
+
+Your turn: Write the SQL query.
+
+SELECT E.ENAME,E.JOB,E.SAL
+From EMP E
+Where E.SAL > (Select AVG(N.SAL)
+               From EMP N
+               Where E.JOB=N.JOB)
+
+=========================================================
+
+Q12. Find employees who earn more than the average salary of their department but less than the highest salary in that department.
+
+Table: EMP
+
+Expected output:
+
+ENAME
+SAL
+DEPTNO
+
+Conditions:
+
+Employee salary must be greater than their department's average salary.
+Employee salary must be less than their department's maximum salary.
+
+Rules:
+
+Use correlated subqueries.
+MySQL syntax.
+No JOINs or window functions.
+
+Your turn: Write the SQL query.
+
+Ans SELECT E.ENAME,E.JOB,E.SAL
+From EMP E
+Where E.SAL > (Select AVG(N.SAL)
+               From EMP N
+               Where E.DEPTNO=N.DEPTNO) AND E.SAL < 
+               (Select MAX(M.SAL)
+                FROM EMP M
+                Where E.DEPTNO=M.DEPTNO)
+
+===============================================================================
