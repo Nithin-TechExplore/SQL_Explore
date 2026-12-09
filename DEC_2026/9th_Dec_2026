@@ -1,3 +1,23 @@
+
+Q. Find the highest-paid employee in each job.
+
+Table: EMP Columns to use: ENAME, JOB, SAL
+
+Expected output:
+
+ENAME	JOB	SAL
+
+Conditions:
+
+Show only the employee or employees with the maximum salary for their job.
+If two people share the top salary in a job, show both.
+
+Hint: Use a correlated subquery that compares each employee with others in the same JOB.
+
+Send me your query and I'll review it.
+
+
+
 Select E.ENAME,E.JOB,E.SAL
 From EMP E
 Where E.SAL = (SELECT MAX(N.SAL)
