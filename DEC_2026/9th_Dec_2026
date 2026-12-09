@@ -1,0 +1,5 @@
+Select E.ENAME,E.JOB,E.SAL
+From EMP E
+Where E.SAL = (SELECT MAX(N.SAL)
+FROM EMP N
+ Where N.JOB=E.JOB);
