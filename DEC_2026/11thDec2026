@@ -16,4 +16,23 @@ LIMIT 1;
 
 ============================================================================================
 
+Q. Find departments that have no employees
 
+SELECT D.DEPTNO,D.DNAME,D.LOC
+From DEPT D LEFT JOIN EMP E
+ON  D.DEPTNO=E.DEPTNO
+Where E.EMPNO IS NULL
+============================================================================================
+
+Q. Show each employee's name with their department name and location
+Show only employees who work in DALLAS or CHICAGO.
+Sort by DNAME, then by ENAME.
+
+
+SELECT E.ENAME,D.DNAME,D.LOC
+From EMP E JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO
+Where D.LOC IN ('DALLAS','CHICAGO')
+Order by D.DNAME,E.ENAME
+
+============================================================================================
