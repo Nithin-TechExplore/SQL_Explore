@@ -1,0 +1,19 @@
+Find the department with the highest total salary
+
+Tables:
+
+EMP: EMPNO, ENAME, SAL, DEPTNO
+DEPT: DEPTNO, DNAME, LOC
+
+
+
+SELECT D.DNAME, SUM(E.SAL) AS TOTAL_SAL
+FROM EMP E
+JOIN DEPT D ON E.DEPTNO = D.DEPTNO
+GROUP BY D.DNAME
+ORDER BY TOTAL_SAL DESC
+LIMIT 1;
+
+============================================================================================
+
+
