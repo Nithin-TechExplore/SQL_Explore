@@ -1,0 +1,43 @@
+CREATE TABLE customers (
+    customer_id   INT PRIMARY KEY,
+    customer_name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE orders (
+    order_id    INT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    order_date  DATE NOT NULL,
+    amount      DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+);
+
+INSERT INTO customers VALUES
+(1, 'Asha'),
+(2, 'Ravi'),
+(3, 'Meena'),
+(4, 'John'),
+(5, 'Priya');
+
+INSERT INTO orders VALUES
+(1,  1, '2026-01-05', 500.00),
+(2,  1, '2026-01-20', 300.00),
+(3,  2, '2026-01-10', 700.00),
+(4,  2, '2026-02-12', 200.00),
+(5,  3, '2026-02-03', 150.00),
+(6,  3, '2026-02-18', 250.00),
+(7,  3, '2026-02-25', 400.00),
+(8,  1, '2026-03-02', 100.00),
+(9,  4, '2026-03-15', 600.00),
+(10, 2, '2026-03-20', 350.00);
+
+Find Customers who placed multiple orders in same month
+
+Select 
+c.customer_id,c.customer_name,Month(o.order_date),
+Year(o.order_date),Count(o.order_id)
+From customers c JOIN orders o
+ON c.customer_id=o.customer_id
+Group By c.customer_id,c.customer_name,Month(o.order_date),
+Year(o.order_date)
+Having count(o.order_id)>1
+
