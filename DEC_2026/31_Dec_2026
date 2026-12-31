@@ -22,3 +22,34 @@ ON E.DEPTNO=D.DEPTNO
 Where E.SAL > (Select AVG(E2.SAL)
                From EMP E2
                Where E2.DEPTNO=E.DEPTNO);
+
+===================================================================
+
+
+Question:
+
+Write a SQL query to find employees who earn more than their manager's salary.
+
+Expected Output:
+
+Employee Name (ENAME)
+Employee Salary (SAL)
+Manager Name (MANAGER_NAME)
+Manager Salary (MANAGER_SAL)
+
+Tables: EMP (use your existing data).
+
+Conditions:
+
+Only include employees who have a manager.
+Compare each employee's salary against their direct manager's salary.
+Sort the results by employee salary in descending order.
+
+Ans
+Select E.ENAME,E.SAL,M.ENAME AS MANAGER_NAME,M.SAL AS MANAGER_SAL
+From EMP E JOIN EMP M
+ON E.MGR=M.EMPNO
+Where E.SAL>M.SAL
+ORDER BY E.SAL DESC
+
+========================================================================
